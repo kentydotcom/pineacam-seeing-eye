@@ -13,7 +13,7 @@
 
 **Kent Lau**, solo entry. OpenBMB / ModelBest **PineaCam (松果CAM)** hackathon, 13 Dec 2026. [MIT License](LICENSE). **No API keys in this repo.**
 
-**Landing page:** `site/` is ready to deploy as `pineacam-seeing-eye-kl` on Fly.io (target URL https://pineacam-seeing-eye-kl.fly.dev, **not live yet**, see [Landing page (Fly.io)](#landing-page-flyio)).
+**Landing page:** `site/` is deployed as `pineacam-seeing-eye-kl` on Fly.io, **live at <https://pineacam-seeing-eye-kl.fly.dev>** (see [Landing page (Fly.io)](#landing-page-flyio)).
 
 | | |
 |---|---|
@@ -333,7 +333,9 @@ site/     index.html  Dockerfile  nginx.conf  fly.toml        (Fly.io landing pa
 
 ## Landing page (Fly.io)
 
-`site/` is a single static page served by nginx (256 MB shared-cpu machine, auto-stop, region `hkg`).
+`site/` is a single static page served by nginx (256 MB shared-cpu machine, auto-stop, region `sin`; Fly.io no longer provisions new machines in `hkg`).
+
+**Live:** <https://pineacam-seeing-eye-kl.fly.dev>
 
 ```bash
 cd site && fly apps create pineacam-seeing-eye-kl   # first time only
