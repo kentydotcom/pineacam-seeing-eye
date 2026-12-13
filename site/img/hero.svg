@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Seeing Eye banner: a talking pair of eyes for blind and low-vision people">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0b10"/><stop offset="1" stop-color="#1b1630"/></linearGradient>
+    <radialGradient id="iris" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe94d"/><stop offset="1" stop-color="#f5b800"/></radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <g transform="translate(250 210)">
+    <path d="M-170 0 Q0 -130 170 0 Q0 130 -170 0Z" fill="#fff" stroke="#ffe94d" stroke-width="10"/>
+    <circle r="68" fill="url(#iris)"/><circle r="30" fill="#0b0b10"/><circle cx="-18" cy="-20" r="11" fill="#fff"/>
+    <g stroke="#ffe94d" stroke-width="6" stroke-linecap="round" opacity=".8"><path d="M-120 -110 l-24 -34"/><path d="M0 -140 v-44"/><path d="M120 -110 l24 -34"/></g>
+  </g>
+  <text x="520" y="170" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="84" font-weight="800" fill="#ffe94d">Seeing Eye</text>
+  <text x="522" y="228" font-family="Noto Sans CJK SC,Microsoft YaHei,Arial,sans-serif" font-size="44" fill="#fff">松果之眼</text>
+  <text x="522" y="285" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" fill="#d9d4ee">A voice that sees for you. Ask: "What is in front of me?"</text>
+  <text x="522" y="330" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" fill="#9d96c0">PineaCam (MaixCAM2) · MiniCPM-o 5 · MiniCPM-V · MiniCPM-OCR</text>
+  <rect x="522" y="352" width="190" height="34" rx="17" fill="#c80000"/><text x="617" y="376" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#fff">STOP first</text>
+  <rect x="726" y="352" width="190" height="34" rx="17" fill="#f5b800"/><text x="821" y="376" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#111">CAUTION</text>
+  <rect x="930" y="352" width="190" height="34" rx="17" fill="#fff"/><text x="1025" y="376" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#111">looks clear</text>
+</svg>

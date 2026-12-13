@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seeing Eye 松果之眼 — a voice that sees for you</title>
+<meta name="description" content="Voice-driven blind-assist scene narrator on the OpenBMB PineaCam: MiniCPM-o 5, MiniCPM-V and MiniCPM-OCR. Hazards first, clock-face directions.">
+<style>
+:root{--bg:#0b0b10;--bg2:#15121f;--card:#1c1830;--y:#ffe94d;--r:#c80000;--a:#f5b800;--t:#f3f1fb;--m:#a9a3c9;--p:#6b5fd6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.6 Inter,"Segoe UI","Noto Sans SC","PingFang SC",Arial,sans-serif}
+a{color:var(--y)}a:focus,button:focus{outline:3px solid var(--y);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--y);color:#000;padding:8px 12px;z-index:9}
+nav{position:sticky;top:0;background:#0b0b10ee;backdrop-filter:blur(8px);border-bottom:1px solid #2a2542;z-index:5}
+nav div{max-width:1100px;margin:auto;display:flex;gap:22px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+nav b{color:var(--y);font-size:20px;margin-right:auto}nav a{color:var(--t);text-decoration:none;font-size:16px}nav a:hover{color:var(--y)}
+section{max-width:1100px;margin:auto;padding:64px 20px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding-top:48px}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.02;margin:0;color:var(--y);letter-spacing:-1px}
+h1 small{display:block;font-size:.4em;color:var(--t);letter-spacing:0;margin-top:8px}
+h2{font-size:34px;margin:0 0 8px;color:var(--y)}.lead{font-size:22px;color:#e6e2f7;margin:18px 0 26px}
+.sub{color:var(--m);margin:0 0 30px}
+.btn{display:inline-block;background:var(--y);color:#000;font-weight:800;padding:14px 24px;border-radius:12px;text-decoration:none;margin:0 10px 10px 0}
+.btn.alt{background:transparent;color:var(--y);border:2px solid var(--y)}
+.eye{width:100%;max-width:520px;justify-self:center;border-radius:20px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:6px 16px;border-radius:99px;font-weight:700;font-size:15px}
+.c1{background:var(--r)}.c2{background:var(--a);color:#111}.c3{background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:26px}
+.card{background:var(--card);border:1px solid #2f2950;border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:20px;color:var(--y)}.card p{margin:0;color:#d9d5ee;font-size:16px}
+.say{display:inline-block;background:#000;border:1px solid #3a3360;border-radius:10px;padding:2px 10px;font-size:15px;color:#fff;margin-bottom:10px}
+.alt-bg{background:var(--bg2);max-width:none}.alt-bg>div{max-width:1100px;margin:auto}
+img.w{width:100%;border-radius:16px;border:1px solid #2f2950;background:#f6f4ff;margin-top:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.two img{width:100%;border-radius:12px;border:1px solid #2f2950}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+ol.steps li{counter-increment:s;background:var(--card);border-radius:14px;padding:16px 18px 16px 64px;position:relative;border:1px solid #2f2950}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--y);color:#000;font-weight:800;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #2f2950;vertical-align:top}th{color:var(--y)}
+code{background:#000;padding:2px 7px;border-radius:6px;font-size:.88em;color:#fff}
+.video{aspect-ratio:16/9;border:3px dashed #4a4180;border-radius:18px;display:grid;place-items:center;text-align:center;color:var(--m);margin-top:22px;background:#0f0d19;padding:20px}
+.note{border-left:5px solid var(--a);background:#2a2208;padding:14px 18px;border-radius:0 12px 12px 0;margin-top:26px;font-size:16px;color:#f7e8b2}
+footer{border-top:1px solid #2a2542;text-align:center;color:var(--m);padding:34px 20px;font-size:15px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div><b>Seeing Eye · 松果之眼</b><a href="#what">What it does</a><a href="#arch">Architecture</a><a href="#how">How it works</a><a href="#tech">Models &amp; hardware</a><a href="#demo">Demo</a><a href="#code">GitHub</a></div></nav>
+<main id="main">
+<section class="hero">
+  <div>
+    <h1>Seeing Eye<small>松果之眼 · a voice that sees for you</small></h1>
+    <p class="lead">Ask out loud <em>"What's in front of me?"</em> A pocket camera answers with hazards first, clock-face directions and distances in steps. Big high-contrast text appears on its screen for low-vision users.</p>
+    <p class="sub">Built at the OpenBMB / ModelBest <b>PineaCam (松果CAM)</b> hackathon, 13 Dec 2026, by Kent Lau.</p>
+    <a class="btn" href="#demo">Watch the demo</a><a class="btn alt" href="#code">Code on GitHub</a>
+    <div class="chips"><span class="chip c1">STOP first</span><span class="chip c2">CAUTION</span><span class="chip c3">looks clear</span></div>
+  </div>
+  <img class="eye" src="img/hero.svg" alt="Illustration of a yellow eye with the words Seeing Eye">
+</section>
+
+<section id="what">
+  <h2>What it does</h2>
+  <p class="sub">Five voice tools. Each takes one sharp photo and asks the MiniCPM models on the ModelBest MAP cloud.</p>
+  <div class="grid">
+    <div class="card"><span class="say">"What's in front of me?"</span><h3>Describe</h3><p>Hazards, setting, people and objects, each with position and distance. Warnings come first.</p></div>
+    <div class="card"><span class="say">"Read this menu."</span><h3>Read</h3><p>MiniCPM-OCR reads all the text; MiniCPM-V orders it, keeps prices and dates, and answers your question.</p></div>
+    <div class="card"><span class="say">"Is the path clear?"</span><h3>Check path</h3><p>Conservative verdict: STOP, CAUTION, UNSURE or CLEAR. It never says "safe".</p></div>
+    <div class="card"><span class="say">"Find my keys."</span><h3>Find</h3><p>Clock direction, distance in steps, height, degrees to turn, and which way to pan if not in view.</p></div>
+    <div class="card"><span class="say">"Say that again."</span><h3>Repeat</h3><p>Repeats the last answer without taking a new photo.</p></div>
+    <div class="card"><span class="say">English · 中文 · 粵語</span><h3>Your language</h3><p>Answers come back in the language you speak.</p></div>
+  </div>
+  <img class="w" src="img/banner-states.svg" alt="Four touchscreen banner styles: red STOP, amber CAUTION, amber UNSURE, yellow on black result">
+  <div class="two">
+    <img src="img/overlay_stop.jpg" alt="Rendered STOP banner: stairs going down, left, 11 o'clock, about 3 steps away">
+    <img src="img/overlay_info.jpg" alt="Rendered result banner: keys at left, 11 o'clock, about 3 steps, in English and Chinese">
+  </div>
+</section>
+
+<section id="arch" class="alt-bg"><div>
+  <h2>Architecture</h2>
+  <p class="sub">Voice in, tool call, cloud models, speech and banner out. The camera has one owner, our feeder, so the live stream and the sharp photo never fight.</p>
+  <img class="w" src="img/architecture.svg" alt="Architecture: microphone and camera feed the CPM Harness on the PineaCam; it calls a local tool server on port 8791, which asks MiniCPM-V and MiniCPM-OCR on the MAP cloud; answers go to the speaker and the touchscreen banner">
+</div></section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>You ask.</b> The CPM/O5 Harness hears you and sees a low-resolution live stream. It does not guess from that; it calls a tool.</li>
+    <li><b>A sharp photo.</b> The tool server asks our camera feeder for one 1280×960 JPEG. Only one program may open the AX630C camera, so the feeder owns it.</li>
+    <li><b>Cloud vision.</b> MiniCPM-V-4.7-35B-A3B (and MiniCPM-OCR-1.0 for text) return structured facts in about 3–5 s each.</li>
+    <li><b>Safety-first answer.</b> The server turns facts into warnings first, then at most three short sentences with clock directions and steps.</li>
+    <li><b>Spoken and shown.</b> The agent speaks it; the screen shows a red, amber or yellow-on-black banner that fades after 25 s.</li>
+  </ol>
+</section>
+
+<section id="tech" class="alt-bg"><div>
+  <h2>Models &amp; hardware</h2>
+  <table>
+    <tr><th>Model</th><th>Role</th></tr>
+    <tr><td><code>minicpm-o5-realtime</code></td><td>Real-time voice and video agent with function calling (via CPM Harness)</td></tr>
+    <tr><td><code>MiniCPM-V-4.7-35B-A3B</code></td><td>Scene description, hazards, finding objects, structuring text</td></tr>
+    <tr><td><code>MiniCPM-OCR-1.0</code></td><td>Full-page text for signs, menus and letters</td></tr>
+  </table>
+  <table>
+    <tr><th>Hardware</th><th>Detail</th></tr>
+    <tr><td>PineaCam 松果CAM = Sipeed MaixCAM2</td><td>AX630C SoC, Ubuntu 22.04, MaixPy 4.12.6, 447 MB RAM</td></tr>
+    <tr><td>Camera · mics · speaker · touchscreen</td><td>1280×960 capture, 2 microphones, speaker, 2.4" screen for the banner, Wi-Fi 6</td></tr>
+  </table>
+  <div class="note"><b>Honest status (13 Dec 2026).</b> <code>minicpm-o5-realtime</code> returned <code>404 model_not_found</code> for our key today and the organisers were told. All five tools were tested on the real board with MAP; the full live voice loop waits for o5 access. Until then the demo drives the same tools by <code>curl</code>. Seeing Eye is a helper, not a mobility aid: keep your cane or guide dog.</div>
+</div></section>
+
+<section id="demo">
+  <h2>Demo</h2>
+  <div class="video"><div><b style="font-size:24px;color:#fff">Demo video coming soon</b><br>60–90 s on the real PineaCam: describe, find keys, read a menu, STOP at an obstacle.<br>Shot list: <a href="https://github.com/kentydotcom/pineacam-seeing-eye/blob/main/DEMO_SCRIPT.md">DEMO_SCRIPT.md</a></div></div>
+  <div class="two"><img src="img/menu.jpg" alt="Sample menu picture used for testing the read tool"><img src="img/desk.jpg" alt="Sample desk picture with keys, phone and a cup used to test describe and find"></div>
+  <p class="sub">Sample pictures used for testing, not frames captured by the board camera.</p>
+</section>
+
+<section id="code" class="alt-bg"><div>
+  <h2>Code</h2>
+  <p><a class="btn" href="https://github.com/kentydotcom/pineacam-seeing-eye">github.com/kentydotcom/pineacam-seeing-eye</a></p>
+  <p class="sub">MIT licence. No API keys in the repo. Run steps, diagrams and limitations are in the README.</p>
+</div></section>
+</main>
+<footer>Seeing Eye · 松果之眼 · Kent Lau · OpenBMB / ModelBest PineaCam hackathon · 13 Dec 2026<br>Not a substitute for a cane, a guide dog or a person. Do not rely on it for road crossing, medicine or legal papers.</footer>
+</body>
+</html>

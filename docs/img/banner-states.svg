@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Inter,Segoe UI,Arial,sans-serif" role="img" aria-label="The four touchscreen banner states: STOP, CAUTION, UNSURE, CLEAR">
+  <rect width="1200" height="520" fill="#14121f"/>
+  <text x="600" y="48" text-anchor="middle" font-size="28" font-weight="800" fill="#ffe94d">What the touchscreen banner shows</text>
+  <g transform="translate(40 80)">
+    <rect width="260" height="390" rx="16" fill="#000" stroke="#444" stroke-width="3"/><rect y="170" width="260" height="220" rx="0" fill="#c80000"/><rect width="260" height="170" fill="#222"/>
+    <text x="130" y="105" text-anchor="middle" font-size="60" fill="#555">▲</text>
+    <text x="14" y="212" font-size="30" font-weight="800" fill="#fff">STOP</text><text x="14" y="248" font-size="19" font-weight="700" fill="#fff">stairs going down,</text><text x="14" y="274" font-size="19" font-weight="700" fill="#fff">left (11 o'clock)</text><text x="14" y="312" font-size="15" fill="#ffd6d6">about 3 steps away.</text><text x="14" y="334" font-size="15" fill="#ffd6d6">Confirm with your cane.</text>
+  </g>
+  <g transform="translate(330 80)">
+    <rect width="260" height="390" rx="16" fill="#000" stroke="#444" stroke-width="3"/><rect y="170" width="260" height="220" fill="#f5b800"/><rect width="260" height="170" fill="#222"/>
+    <text x="130" y="105" text-anchor="middle" font-size="60" fill="#555">!</text>
+    <text x="14" y="212" font-size="30" font-weight="800" fill="#111">CAUTION</text><text x="14" y="248" font-size="19" font-weight="700" fill="#111">chair on the floor,</text><text x="14" y="274" font-size="19" font-weight="700" fill="#111">right (2 o'clock)</text><text x="14" y="312" font-size="15" fill="#3b2c00">2 steps. Bear left.</text>
+  </g>
+  <g transform="translate(620 80)">
+    <rect width="260" height="390" rx="16" fill="#000" stroke="#444" stroke-width="3"/><rect y="170" width="260" height="220" fill="#f5b800"/><rect width="260" height="170" fill="#222"/>
+    <text x="130" y="105" text-anchor="middle" font-size="60" fill="#555">?</text>
+    <text x="14" y="212" font-size="30" font-weight="800" fill="#111">UNSURE</text><text x="14" y="248" font-size="19" font-weight="700" fill="#111">too dark to tell.</text><text x="14" y="274" font-size="19" font-weight="700" fill="#111">Face the light and</text><text x="14" y="300" font-size="19" font-weight="700" fill="#111">ask me again.</text>
+  </g>
+  <g transform="translate(910 80)">
+    <rect width="260" height="390" rx="16" fill="#000" stroke="#444" stroke-width="3"/><rect y="170" width="260" height="220" fill="#000"/><rect y="166" width="260" height="6" fill="#ffe94d"/><rect width="260" height="166" fill="#222"/>
+    <text x="130" y="105" text-anchor="middle" font-size="60" fill="#555">◎</text>
+    <text x="14" y="212" font-size="28" font-weight="800" fill="#ffe94d">Keys: left (11),</text><text x="14" y="244" font-size="28" font-weight="800" fill="#ffe94d">about 3 steps</text><text x="14" y="282" font-size="16" font-weight="700" fill="#ffe94d">metal key ring on the table</text><text x="14" y="306" font-size="16" font-weight="700" fill="#ffe94d">到桌子左边</text>
+  </g>
+  <text x="600" y="505" text-anchor="middle" font-size="15" fill="#9d96c0">Illustration of the four banner styles. Real rendered banners: overlay_stop.jpg / overlay_info.jpg. Fades after 25 s.</text>
+</svg>
