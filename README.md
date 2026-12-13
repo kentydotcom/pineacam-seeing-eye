@@ -72,7 +72,7 @@ export BOARD=<board-ip>  SSH_OPTS="-i ~/.ssh/pineacam"          # your board add
 
 # make Seeing Eye the live voice agent (backs up the current config; exit O5 Harness on the board first)
 ./scripts/activate.sh
-#   ./scripts/activate.sh --fallback-o45     # no o5 access? use MiniCPM-o-4.5-Realtime (protocol 4, untested)
+#   ./scripts/activate.sh --fallback-o45     # MiniCPM-o-4.5-Realtime (protocol 4) - not usable on 13 Dec 2026, see Status
 #   ./scripts/activate.sh --realtime-model <id>   # any other realtime model id
 # then open O5 Harness on the board's home screen — the session starts automatically (blind users can't tap "Start"). Say "What's in front of me?"
 
@@ -112,10 +112,25 @@ docs/     overlay_*.jpg (rendered banner examples)
 ## Status / limitations (honest)
 
 * Tested on a real MaixCAM2: tool server, all five tools against MAP (MiniCPM-OCR + MiniCPM-V) with sample pictures and one real camera frame, profile build, touchscreen banner rendering.
-* Voice flow end-to-end needs MiniCPM-o 5 access on the account / key — check the Harness log for `session.created`.
+* Live **voice** flow end-to-end is **blocked today**: `minicpm-o5-realtime` returns `404 model_not_found` for this key / binding
+  (Harness log: `连接失败: HTTP error: 404 Not Found`). The organisers have been notified. No code change is needed once o5 access
+  is enabled. Dry run on 13 Dec 2026: activation, key and live "describe" from the real camera passed; find / read / check_path
+  worked on sample pictures and one glare-heavy live frame (avoid bright lights behind the scene when filming).
 * The AX630C camera can only be opened by one program; the standalone fallback fails while the home screen (or another app) holds it — use the Harness path (the default for the demo). If a capture says `vi init failed` and nothing else runs, reboot the board.
 * Distances and clock directions are estimates from one 2-D picture (≈70° field of view) — good for guidance, not measurement.
-* The `--fallback-o45` profile is untested; the docs say the Harness foreground officially supports MiniCPM-o 5 only.
+* The `--fallback-o45` profile (`activate.sh --fallback-o45`, MiniCPM-o-4.5-Realtime) is not a working voice fallback: the docs say
+  the Harness foreground officially supports MiniCPM-o 5 only, and on 13 Dec 2026 the o4.5 realtime session was closed by the
+  server with a backend error.
+* Until o5 works, a real-device demo can be filmed at tool level: see [VIDEO_FALLBACK.md](VIDEO_FALLBACK.md).
+
+## Test images
+
+`tests/samples/*.jpg` (menu, street sign, cluttered desk, sidewalk hazards) are sample pictures used for testing, not frames captured
+by the board's camera; `docs/overlay_*.jpg` are rendered banners. `sidewalk_hazards.jpg` shows one small, distant pedestrian.
+
+## Team / author
+
+Kent Lau (solo) - OpenBMB / ModelBest PineaCam (松果CAM) hackathon, 13 Dec 2026.
 
 ## License
 
