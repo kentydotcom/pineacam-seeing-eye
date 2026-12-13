@@ -37,7 +37,17 @@ FALLBACK_MODEL = "MiniCPM-o-4.5-Realtime"
 
 
 def harness_running():
-    return subprocess.run(["pgrep", "-f", "o5-harness-rs"], stdout=subprocess.DEVNULL).returncode == 0
+    """True only if the Harness binary itself is running. (pgrep -f also matches shell scripts whose
+    command line merely mentions o5-harness-rs, e.g. another project's queued dry-run script.)"""
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        try:
+            if open("/proc/%s/comm" % pid).read().strip() == "o5-harness-rs":
+                return True
+        except OSError:
+            pass
+    return False
 
 
 def sha(path):

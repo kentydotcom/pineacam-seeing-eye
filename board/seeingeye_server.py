@@ -73,7 +73,17 @@ def set_status(state, tool, headline="", detail="", level="info"):
 
 # ---------------------------------------------------------------- camera
 def harness_running():
-    return subprocess.run(["pgrep", "-f", "o5-harness-rs"], stdout=subprocess.DEVNULL).returncode == 0
+    """True only if the Harness binary itself is running (pgrep -f also matches shell scripts that merely
+    mention o5-harness-rs in their command line, which made the server wait for a feeder that was not running)."""
+    for pid in os.listdir("/proc"):
+        if not pid.isdigit():
+            continue
+        try:
+            if open("/proc/%s/comm" % pid).read().strip() == "o5-harness-rs":
+                return True
+        except OSError:
+            pass
+    return False
 
 
 def grab_jpeg(timeout=5.0):
