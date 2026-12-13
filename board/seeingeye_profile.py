@@ -54,6 +54,47 @@ def env_key():
     return ""
 
 
+ENV_FILES = ["/root/medlabel/medlabel.env", "/root/gpioagent/gpioagent.env",
+             "/root/seeingeye/seeingeye.env", "/root/tutor/tutor.env"]
+
+
+def board_key():
+    """Personal MAP key stored on the board by any project's set_key.sh (never in the repo)."""
+    for env in ENV_FILES:
+        try:
+            for line in open(env, encoding="utf-8"):
+                if line.startswith("MAP_API_KEY="):
+                    k = line.split("=", 1)[1].strip().strip('"').strip("'")
+                    if k:
+                        return k
+        except OSError:
+            pass
+    return ""
+
+
+def carry_key(path=CFG):
+    """If the live config has an empty foreground.apiKey, fill it from the board-side env files."""
+    try:
+        c = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    fg = c.setdefault("foreground", {})
+    if fg.get("apiKey"):
+        return
+    k = board_key()
+    if not k:
+        return
+    fg["apiKey"] = k
+    tmp = path + ".tmp"
+    old = os.umask(0o077)
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(c, f, ensure_ascii=False, indent=2)
+    os.umask(old)
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, path)
+    print("carried the personal MAP key from the board env files into foreground.apiKey")
+
+
 def build(opts):
     model = opts.get("model") or os.environ.get("SEEINGEYE_REALTIME_MODEL") or DEFAULT_MODEL
     if opts.get("fallback"):
@@ -120,6 +161,7 @@ def restore(opts):
         shutil.copy2(bak, CFG)
         os.chmod(CFG, 0o600)
         print("restored", bak, "->", CFG)
+        carry_key()
     else:
         if os.path.exists(CFG):
             os.remove(CFG)
