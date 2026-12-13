@@ -8,14 +8,16 @@ set -eo pipefail
 [ -n "$BOARD" ] || { echo "set BOARD=<board ip>"; exit 1; }
 read -rsp "MAP personal API key (input hidden): " KEY; echo
 [ -n "$KEY" ] || { echo "empty key"; exit 1; }
-printf '%s' "$KEY" | ssh $SSH_OPTS "root@$BOARD" 'python3 - <<"PY"
+printf '%s' "$KEY" | ssh $SSH_OPTS "root@$BOARD" 'python3 -c "
 import os, sys
 key = sys.stdin.read().strip()
-env = "/root/seeingeye/seeingeye.env"
-lines = [l for l in open(env).read().splitlines() if not l.startswith("MAP_API_KEY=")] if os.path.exists(env) else []
+if not key:
+    sys.exit(\"no key received on stdin - nothing written\")
+env = \"/root/seeingeye/seeingeye.env\"
+lines = [l for l in open(env).read().splitlines() if not l.startswith(\"MAP_API_KEY=\")] if os.path.exists(env) else []
 os.umask(0o077)
-open(env, "w").write("\n".join(["MAP_API_KEY=" + key] + lines) + "\n")
-print("key stored in", env, "(not printed)")
-PY
-systemctl restart seeingeye; sleep 2; curl -s http://127.0.0.1:8791/health; echo'
+open(env + \".tmp\", \"w\").write(\"\n\".join([\"MAP_API_KEY=\" + key] + lines) + \"\n\")
+os.chmod(env + \".tmp\", 0o600); os.replace(env + \".tmp\", env)
+print(\"key stored in %s (not printed)\" % env)
+" && systemctl restart seeingeye && sleep 2 && curl -s http://127.0.0.1:8791/health; echo'
 echo "Now run ./scripts/activate.sh to rebuild the Harness profile with it."
