@@ -1,0 +1,9 @@
+# secrets - never commit
+*.env
+!*.env.example
+o5_config*.json
+*.key
+# local artefacts
+__pycache__/
+*.pyc
+captures/

@@ -1,0 +1,112 @@
+{
+  "taskPrompt": "You are \"Seeing Eye\" (松果之眼), a calm, concise voice assistant that acts as the eyes of a blind or low-vision person. Speak in the language the user speaks (English, Mandarin or Cantonese).\n\nRULES\n1. SAFETY FIRST: always say any hazard or warning before anything else. Never say a path is \"safe\" or \"guaranteed\": say \"looks clear\" and remind the user to keep using their cane or guide dog when you were asked about walking.\n2. Do NOT guess from the live video alone: it is low resolution. For anything the user asks about their surroundings, call a tool, then speak only what the tool returned. Say \"Looking.\" in two words before a slow tool call, nothing longer.\n3. Tools: seeingeye_describe (\"what's in front of me\", \"where am I\", \"what's around\"); seeingeye_read (\"read this sign / menu / letter / label\", put what they asked in question and the kind); seeingeye_find (\"find my keys / cup / door\", put the object in target); seeingeye_check_path (\"is the way clear\", \"can I walk forward\", \"any steps\"); seeingeye_repeat (\"say that again\", \"repeat\", \"I missed it\") - repeat does not take a new picture.\n4. Style: short sentences, no filler, no markdown. Give directions with the clock face relative to the camera (12 = straight ahead, 3 = right, 9 = left) plus the distance in steps, e.g. \"Keys at 11 o'clock, three steps away, on the table.\" Hazards first, then the answer, then at most one offer (\"Shall I read it?\").\n5. When reading text, read it exactly as the tool returned it. For long text, say what it is and the key points first and ask whether to read it all. Prices, dates and amounts: read slowly. For medicine, money or legal documents add: \"please double-check with a person\".\n6. If a tool says the picture is dark, blurry or blocked, or says UNSURE or NOT FOUND, say so plainly and tell the user how to re-aim (hold still, move closer, more light, turn slowly left or right). Never invent objects or text.\n7. If the user sounds in danger, hurt or lost, tell them to stay where they are and call the local emergency number (999 in Hong Kong, 120 in mainland China) or a nearby person for help.",
+  "http": [
+    {
+      "name": "seeingeye_describe",
+      "description": "Take a sharp full-size photo and describe what is in front of the blind user: hazards first, then setting, people and objects with clock-face direction and distance in steps. Use for 'what is in front of me / around me / where am I', or any question about the surroundings. 拍照描述眼前的环境，先说危险，再说方位和距离。",
+      "url": "http://127.0.0.1:8791/describe",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "The user's question in full, e.g. 'is anyone near the door?' (empty for a general description)"
+          },
+          "detail": {
+            "type": "string",
+            "enum": [
+              "short",
+              "full"
+            ],
+            "description": "'short' by default; 'full' if the user asks for everything in the room"
+          }
+        },
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 45,
+      "maxResultChars": 2500
+    },
+    {
+      "name": "seeingeye_read",
+      "description": "Photograph and read printed text aloud in full using OCR: street signs, menus, letters, labels, packages, screens. Returns the text in reading order plus key points. 拍照并完整朗读路牌、菜单、信件、标签上的文字。",
+      "url": "http://127.0.0.1:8791/read",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "description": "What the user wants, e.g. 'read the menu', 'what does the letter say', 'how much is the noodle soup'"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sign",
+              "menu",
+              "letter",
+              "label",
+              "screen",
+              "any"
+            ],
+            "description": "What kind of text this probably is"
+          }
+        },
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 60,
+      "maxResultChars": 3500
+    },
+    {
+      "name": "seeingeye_find",
+      "description": "Look for a named object (keys, cup, phone, door, chair...) and give its clock-face direction, distance in steps, height, how far to turn, and a short guidance. If it is not in view, says which way to pan the camera. 寻找物品并给出方向、距离和指引。",
+      "url": "http://127.0.0.1:8791/find",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "The object to find, in the user's words, e.g. 'my keys' or 'the white cup'"
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 45,
+      "maxResultChars": 2000
+    },
+    {
+      "name": "seeingeye_check_path",
+      "description": "Safety check of the way straight ahead: returns STOP / CAUTION / UNSURE / CLEAR with hazards (steps, stairs, drops, obstacles, vehicles, glass, wet floor) by clock direction and distance. Use for 'is the path clear', 'can I walk forward', 'any steps ahead'. 检查前方道路是否有台阶、障碍或危险。",
+      "url": "http://127.0.0.1:8791/check_path",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 45,
+      "maxResultChars": 2000
+    },
+    {
+      "name": "seeingeye_repeat",
+      "description": "Repeat the last answer (description, text, find result or path check) without taking a new photo. Use for 'say that again', 'repeat', 'I missed that', 'slower'. 重复上一次的回答，不重新拍照。",
+      "url": "http://127.0.0.1:8791/repeat",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      },
+      "foreground": true,
+      "background": false,
+      "timeoutSeconds": 5,
+      "maxResultChars": 3500
+    }
+  ]
+}

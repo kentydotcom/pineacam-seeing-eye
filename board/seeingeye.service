@@ -1,0 +1,13 @@
+[Unit]
+Description=PineaCam Seeing Eye tools for CPM Harness
+After=network-online.target
+
+[Service]
+Environment=LD_LIBRARY_PATH=/usr/local/lib:/usr/lib:/opt/lib:/opt/usr/lib:/soc/lib
+ExecStart=/usr/bin/env python3 /root/seeingeye/seeingeye_server.py
+Restart=on-failure
+RestartSec=2
+MemoryMax=80M
+
+[Install]
+WantedBy=multi-user.target
